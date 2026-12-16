@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020"><title>LedgerMind · AP Intelligence</title>
+<style>
+:root{--bg:#0a0f1e;--panel:#111a2e;--panel2:#151f36;--line:#263451;--ink:#edf2ff;--mut:#98a8c5;--violet:#9b8cff;--cyan:#67d8e8;--green:#52d6a0;--amber:#ffc875;--red:#ff8195;--shadow:0 18px 48px #02061766}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#29245b 0,transparent 38%),var(--bg);color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#0b1020eF;border-bottom:1px solid var(--line);backdrop-filter:blur(18px);padding:15px clamp(16px,4vw,42px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#7668ff,#36c4d5);display:grid;place-items:center;color:white;font-weight:900;font-size:19px;box-shadow:0 8px 24px #7668ff44}
+h1{font-size:17px;letter-spacing:.2px;margin:0}.tagline{font-size:11px;color:var(--mut);margin-top:1px}
+button{font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:#17223a;color:var(--ink);cursor:pointer;transition:.18s ease}button:hover{border-color:#8175ff;transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.p{background:linear-gradient(120deg,#7668ff,#6256d9);border-color:transparent;color:#fff;font-weight:700;box-shadow:0 7px 20px #7668ff35}
+button.subtle{background:transparent;color:var(--mut)}#mode{width:100%;font-size:11px;color:var(--mut);padding-left:52px}
+main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;padding:24px clamp(14px,4vw,42px);max-width:1500px;margin:auto;align-items:start}
+.panel,.card{background:linear-gradient(160deg,#141e34,#10182a);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.panel{padding:17px;position:sticky;top:112px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+h2{font-size:14px;letter-spacing:.2px;margin:0 0 10px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:var(--violet);font-weight:800}
+.counter{font-size:11px;color:var(--mut);background:#202b45;border-radius:20px;padding:4px 9px}
+.inv{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 12px;background:#10192b;border:1px solid transparent;border-radius:12px}
+.inv:hover{background:#1a2540;border-color:#39466b}.inv.on{border-color:var(--violet);background:#27234c;box-shadow:inset 3px 0 var(--violet)}
+.inv b{font-size:12px;letter-spacing:.3px}.inv small{display:block;color:var(--mut);margin-top:3px;font-size:11px}
+.tick{float:right;color:var(--green);font-weight:800}.empty{color:var(--mut);font-size:12px;padding:16px 4px}
+#detail{min-width:0}.welcome{padding:30px}.welcome h2{font-size:22px}.welcome p{color:var(--mut);max-width:560px}
+.card{padding:19px;margin-bottom:15px}.hero{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.hero h2{font-size:18px;margin:4px 0}.subline{color:var(--mut);font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:30px;background:#26234b;color:#c5bcff;font-size:10px;font-weight:700}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.metric{background:#0d1526;border:1px solid #263451;border-radius:12px;padding:12px}.metric label{display:block;color:var(--mut);font-size:10px}.metric strong{font-size:15px;display:block;margin-top:3px}
+.invoice-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:16px}.fact{padding:10px;background:#0d1526;border:1px solid #263451;border-radius:11px}.fact span{display:block;color:var(--mut);font-size:10px}.fact b{font-size:13px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.result-card{min-width:0}.result-card h2{display:flex;justify-content:space-between;align-items:center}.act{font-size:23px;font-weight:850;text-transform:uppercase;letter-spacing:.6px;color:var(--green);margin:9px 0}.act.hold{color:var(--amber)}.act.reject{color:var(--red)}.act.short_pay{color:var(--cyan)}
+.mut,small{color:var(--mut)}.confidence{font-size:11px;color:var(--mut)}.evidence{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.evidence ul{padding-left:18px;color:#c6d2e8;font-size:12px}.evidence li{margin:6px 0}
+.flag{color:var(--amber);background:#3a2b1b66;border:1px solid #72522e;border-radius:9px;padding:8px 10px;margin:7px 0;font-size:12px}
+.section-title{display:flex;align-items:center;gap:9px;margin-bottom:12px}.section-title:after{content:"";height:1px;background:var(--line);flex:1}
+textarea{width:100%;resize:vertical;min-height:76px;font:inherit;color:var(--ink);background:#0b1425;border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px #7668ff22}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.dec{font-size:11px;text-transform:capitalize}.dec:first-letter{text-transform:uppercase}
+#saved{display:block;margin-top:10px;color:var(--green)}pre{white-space:pre-wrap;color:#cbd6eb;font:12px/1.6 inherit}
+@media(max-width:850px){main{grid-template-columns:1fr}.panel{position:static}.cols{grid-template-columns:1fr}.invoice-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){header{padding:12px}.brand{width:100%}header button{flex:1;padding:8px;font-size:11px}#mode{padding-left:0}main{padding:14px}.metrics{grid-template-columns:1fr 1fr}.hero{display:block}}
+</style></head><body>
+<header>
+ <div class="brand"><div class="logo">L</div><div><h1>LedgerMind</h1><div class="tagline">Accounts Payable Intelligence · Memory-powered decisions</div></div></div>
+ <button id="seed" class="p">＋ Load past cases</button><button id="reset" class="subtle">↺ Reset memory</button>
+ <small id="mode">Connecting to agent…</small>
+</header>
+<main>
+ <aside class="panel"><div class="panel-head"><div><div class="eyebrow">Workspace</div><h2 style="margin:4px 0 0">Invoice inbox</h2></div><span class="counter" id="count">Loading</span></div>
+ <div id="list"><div class="empty">Loading invoices…</div></div>
+ <div style="border-top:1px solid var(--line);margin-top:15px;padding-top:13px;color:var(--mut);font-size:11px">Select an invoice to compare AI decisions and review its history.</div>
+ </aside>
+ <section id="detail"><div class="card welcome"><div class="eyebrow">AP exception workspace</div><h2>Decisions that get smarter over time.</h2><p>Choose an invoice from the inbox. LedgerMind checks it against purchase orders and receipts, then compares a standard recommendation with one informed by Hindsight memory.</p><span class="pill"><span class="dot"></span> Memory-driven workflow</span></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let S,cur;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(path,body){const r=await fetch("/api/"+path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{});const d=await r.json().catch(()=>({error:"Server error "+r.status}));if(!r.ok)throw new Error(d.error);return d}
+async function guard(btn,fn){btn.disabled=true;try{await fn()}catch(e){alert(e.message)}finally{btn.disabled=false}}
+async function refresh(){S=await api("state");$("mode").textContent=`● ${S.memory} memory · ${S.reasoner} reasoning · Bank: ${S.bank}`;$("count").textContent=`${S.inbox.length} invoices`;
+ $("list").innerHTML=S.inbox.map(i=>`<button class="inv ${cur===i.invoice_no?"on":""}" data-n="${esc(i.invoice_no)}"><b>${esc(i.invoice_no)}</b>${S.done.includes(i.invoice_no)?'<span class="tick">✓ SAVED</span>':""}<small>${esc(i.vendor)}</small></button>`).join("");
+ document.querySelectorAll(".inv").forEach(b=>b.onclick=()=>show(b.dataset.n))}
+function result(t,r){const a=r.action.replace(/_/g," ");return `<div class="card result-card"><div class="eyebrow">${t}</div><div class="act ${esc(r.action)}">${esc(a)}</div><div class="confidence">Confidence ${Math.round(r.confidence*100)}%${r.guardrail?" · Fixed safety control":""}</div><p>${esc(r.reason)}</p>${r.evidence.length?`<div class="evidence"><b style="font-size:11px">Supporting evidence</b><ul>${r.evidence.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`:""}<div class="evidence"><small>${r.memories.length} memories recalled</small></div></div>`}
+async function show(n){cur=n;await refresh();const i=S.inbox.find(x=>x.invoice_no===n),done=S.done.includes(n);
+ $("detail").innerHTML=`<div class="card"><div class="hero"><div><div class="eyebrow">Invoice review</div><h2>${esc(i.vendor)}</h2><div class="subline">${esc(n)} · Vendor exception analysis</div></div><span class="pill"><span class="dot"></span> ${done?"Decision recorded":"Awaiting review"}</span></div>
+ <div class="invoice-facts"><div class="fact"><span>Invoice unit price</span><b>₹${i.unit_price}</b></div><div class="fact"><span>PO unit price</span><b>₹${i.po_unit_price}</b></div><div class="fact"><span>Qty billed / received</span><b>${i.qty_billed} / ${i.qty_received}</b></div><div class="fact"><span>Freight charge</span><b>₹${i.freight}</b></div></div>
+ <div id="flags" style="margin-top:12px"></div><div class="actions"><button class="p" id="go">Compare decisions</button><button id="brief">Vendor briefing</button></div></div>
+ <div class="section-title"><span class="eyebrow">AI reasoning comparison</span></div><div class="cols" id="out"><div class="card empty">Run the comparison to see how memory affects this invoice.</div></div><div id="bout"></div>
+ <div class="card"><div class="eyebrow">Human feedback loop</div><h2 style="margin-top:5px">Record clerk decision</h2><p class="subline">Your decision and explanation become experience the agent can recall on similar invoices.</p><textarea id="note" rows="2" placeholder="Explain the decision… e.g. freight under ₹5,000 is pre-agreed."></textarea>
+ <div class="actions">${["approve","short_pay","hold","reject"].map(a=>`<button class="dec" data-a="${a}" ${done?"disabled":""}>${a.replace("_"," ")}</button>`).join("")}</div><small id="saved">${done?"Decision already saved.":""}</small></div>`;
+ $("go").onclick=e=>guard(e.target,async()=>{$("out").innerHTML='<div class="card">Analysing invoice…</div>';const a=await api("review",{invoice_no:n,use_memory:false}),b=await api("review",{invoice_no:n,use_memory:true});if(cur!==n)return;$("flags").innerHTML=b.exceptions.map(x=>`<div class="flag">⚠ ${esc(x.detail)}</div>`).join("")||'<span class="pill">No matching exceptions detected</span>';$("out").innerHTML=result("Without memory",a)+result(S.memory==="hindsight"?"With Hindsight memory":"With offline stand-in memory",b)});
+ $("brief").onclick=e=>guard(e.target,async()=>{const r=await api("briefing",{invoice_no:n});if(cur===n)$("bout").innerHTML=`<div class="card"><div class="eyebrow">Supplier intelligence</div><h2>Vendor briefing</h2><pre>${esc(r.text)}</pre></div>`});
+ document.querySelectorAll(".dec").forEach(b=>b.onclick=()=>guard(b,async()=>{await api("decide",{invoice_no:n,action:b.dataset.a,note:$("note").value});document.querySelectorAll(".dec").forEach(x=>x.disabled=true);$("saved").textContent="✓ Decision saved to memory.";await refresh()}))}
+$("seed").onclick=e=>guard(e.target,async()=>{e.target.textContent="Loading…";try{await api("seed",{});}finally{e.target.textContent="＋ Load past cases"}await refresh()});
+$("reset").onclick=e=>guard(e.target,async()=>{if(!confirm("Reset the agent's memory?"))return;await api("reset",{});cur=null;$("detail").innerHTML='<div class="card welcome">Memory reset. Select an invoice to begin again.</div>';await refresh()});
+refresh().catch(e=>{$("mode").textContent="Unable to connect · "+e.message;$("list").innerHTML='<div class="empty">Start the Flask app and refresh this page.</div>'});
+</script></body></html>

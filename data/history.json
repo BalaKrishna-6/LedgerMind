@@ -1,0 +1,192 @@
+[
+ {
+  "invoice": {
+   "invoice_no": "SP-101",
+   "date": "2026-09-04",
+   "vendor": "Sharma Packaging",
+   "po_unit_price": 42,
+   "unit_price": 43,
+   "qty_billed": 5000,
+   "qty_received": 5000,
+   "freight": 0,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX4410",
+   "bank_account": "XXXX4410"
+  },
+  "action": "approve",
+  "note": "Kraft paper index clause in contract allows up to 3% price rise."
+ },
+ {
+  "invoice": {
+   "invoice_no": "KL-221",
+   "date": "2026-09-09",
+   "vendor": "Kaveri Logistics",
+   "po_unit_price": 900,
+   "unit_price": 900,
+   "qty_billed": 40,
+   "qty_received": 40,
+   "freight": 3500,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX9021",
+   "bank_account": "XXXX9021"
+  },
+  "action": "approve",
+  "note": "Kaveri freight under Rs 5,000 is pre-agreed with the plant head by email."
+ },
+ {
+  "invoice": {
+   "invoice_no": "DS-310",
+   "date": "2026-09-15",
+   "vendor": "Deccan Steelworks",
+   "po_unit_price": 610,
+   "unit_price": 610,
+   "qty_billed": 200,
+   "qty_received": 188,
+   "freight": 0,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX7756",
+   "bank_account": "XXXX7756"
+  },
+  "action": "short_pay",
+  "note": "Pay for received weight only; Deccan issues a credit note later."
+ },
+ {
+  "invoice": {
+   "invoice_no": "NI-045",
+   "date": "2026-09-22",
+   "vendor": "Nimbus IT Supplies",
+   "po_unit_price": 1800,
+   "unit_price": 1980,
+   "qty_billed": 25,
+   "qty_received": 25,
+   "freight": 0,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX3308",
+   "bank_account": "XXXX3308"
+  },
+  "action": "hold",
+  "note": "Nimbus must send a revised quote; we do not accept price rises without one."
+ },
+ {
+  "invoice": {
+   "invoice_no": "SP-118",
+   "date": "2026-10-03",
+   "vendor": "Sharma Packaging",
+   "po_unit_price": 42,
+   "unit_price": 45.5,
+   "qty_billed": 4000,
+   "qty_received": 4000,
+   "freight": 0,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX4410",
+   "bank_account": "XXXX4410"
+  },
+  "action": "hold",
+  "note": "8% is above the 3% index clause. Asked Sharma for justification."
+ },
+ {
+  "invoice": {
+   "invoice_no": "KL-240",
+   "date": "2026-10-12",
+   "vendor": "Kaveri Logistics",
+   "po_unit_price": 900,
+   "unit_price": 900,
+   "qty_billed": 55,
+   "qty_received": 55,
+   "freight": 12500,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX9021",
+   "bank_account": "XXXX9021"
+  },
+  "action": "hold",
+  "note": "Freight above Rs 5,000 needs plant head sign-off first."
+ },
+ {
+  "invoice": {
+   "invoice_no": "DS-333",
+   "date": "2026-10-20",
+   "vendor": "Deccan Steelworks",
+   "po_unit_price": 610,
+   "unit_price": 610,
+   "qty_billed": 150,
+   "qty_received": 141,
+   "freight": 0,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX7756",
+   "bank_account": "XXXX7756"
+  },
+  "action": "short_pay",
+  "note": "Short weight again. Paid received quantity only."
+ },
+ {
+  "invoice": {
+   "invoice_no": "NI-052",
+   "date": "2026-11-02",
+   "vendor": "Nimbus IT Supplies",
+   "po_unit_price": 650,
+   "unit_price": 650,
+   "qty_billed": 60,
+   "qty_received": 52,
+   "freight": 0,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX3308",
+   "bank_account": "XXXX3308"
+  },
+  "action": "hold",
+  "note": "Nimbus ships in two lots. Wait for the second lot before paying."
+ },
+ {
+  "invoice": {
+   "invoice_no": "KL-262",
+   "date": "2026-11-18",
+   "vendor": "Kaveri Logistics",
+   "po_unit_price": 900,
+   "unit_price": 900,
+   "qty_billed": 30,
+   "qty_received": 30,
+   "freight": 4200,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX9021",
+   "bank_account": "XXXX9021"
+  },
+  "action": "approve",
+  "note": "Under the Rs 5,000 freight agreement."
+ },
+ {
+  "invoice": {
+   "invoice_no": "SP-139",
+   "date": "2026-11-25",
+   "vendor": "Sharma Packaging",
+   "po_unit_price": 42,
+   "unit_price": 43.1,
+   "qty_billed": 6000,
+   "qty_received": 6000,
+   "freight": 0,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX4410",
+   "bank_account": "XXXX4410"
+  },
+  "action": "approve",
+  "note": "2.6% rise, inside the index clause."
+ }
+]

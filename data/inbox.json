@@ -1,0 +1,116 @@
+[
+ {
+  "invoice": {
+   "invoice_no": "SP-152",
+   "date": "2026-12-14",
+   "vendor": "Sharma Packaging",
+   "po_unit_price": 42,
+   "unit_price": 43.2,
+   "qty_billed": 5000,
+   "qty_received": 5000,
+   "freight": 0,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX4410",
+   "bank_account": "XXXX4410"
+  },
+  "action": "approve",
+  "note": "Inside index clause."
+ },
+ {
+  "invoice": {
+   "invoice_no": "KL-281",
+   "date": "2026-12-14",
+   "vendor": "Kaveri Logistics",
+   "po_unit_price": 900,
+   "unit_price": 900,
+   "qty_billed": 48,
+   "qty_received": 48,
+   "freight": 4800,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX9021",
+   "bank_account": "XXXX9021"
+  },
+  "action": "approve",
+  "note": "Under Rs 5,000."
+ },
+ {
+  "invoice": {
+   "invoice_no": "DS-371",
+   "date": "2026-12-15",
+   "vendor": "Deccan Steelworks",
+   "po_unit_price": 610,
+   "unit_price": 610,
+   "qty_billed": 180,
+   "qty_received": 171,
+   "freight": 0,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX7756",
+   "bank_account": "XXXX7756"
+  },
+  "action": "short_pay",
+  "note": "Pay received weight."
+ },
+ {
+  "invoice": {
+   "invoice_no": "NI-066",
+   "date": "2026-12-15",
+   "vendor": "Nimbus IT Supplies",
+   "po_unit_price": 650,
+   "unit_price": 650,
+   "qty_billed": 80,
+   "qty_received": 70,
+   "freight": 0,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX3308",
+   "bank_account": "XXXX3308"
+  },
+  "action": "hold",
+  "note": "Await second lot."
+ },
+ {
+  "invoice": {
+   "invoice_no": "KL-285",
+   "date": "2026-12-15",
+   "vendor": "Kaveri Logistics",
+   "po_unit_price": 900,
+   "unit_price": 900,
+   "qty_billed": 70,
+   "qty_received": 70,
+   "freight": 9800,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX9021",
+   "bank_account": "XXXX9021"
+  },
+  "action": "hold",
+  "note": "Needs sign-off."
+ },
+ {
+  "invoice": {
+   "invoice_no": "DS-377",
+   "date": "2026-12-16",
+   "vendor": "Deccan Steelworks",
+   "po_unit_price": 610,
+   "unit_price": 610,
+   "qty_billed": 90,
+   "qty_received": 90,
+   "freight": 0,
+   "po_allows_freight": false,
+   "gst_rate": 18,
+   "po_gst_rate": 18,
+   "vendor_bank_on_file": "XXXX7756",
+   "bank_account": "XXXX0199"
+  },
+  "action": "hold",
+  "note": "Verify bank change."
+ }
+]
