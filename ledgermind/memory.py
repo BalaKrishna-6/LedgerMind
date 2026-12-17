@@ -30,6 +30,8 @@ class HindsightMemory:
             else:
                 if resp.ok:
                     return resp.json()
+                if resp.status_code == 404 and suffix != "memories" and "Bank" in resp.text:
+                    return {}  # a new bank has nothing stored until the first retain
                 error = f"HTTP {resp.status_code}: {resp.text[:200]}"
                 if resp.status_code < 500 and resp.status_code != 429:
                     break
